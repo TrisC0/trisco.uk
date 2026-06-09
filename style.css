@@ -1,0 +1,211 @@
+:root {
+  --bg: #050807;
+  --phosphor: #33ff66;
+  --phosphor-dim: #1aa040;
+  --phosphor-glow: #33ff6644;
+  --amber: #ffb000;
+  --red: #ff4d4d;
+  --blue: #7fdbff;
+  --font: "IBM Plex Mono", "Fira Code", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: var(--phosphor);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+body.theme-amber  { --phosphor:#ffb000; --phosphor-dim:#a06b00; --phosphor-glow:#ffb00044; }
+body.theme-blue   { --phosphor:#7fdbff; --phosphor-dim:#3a8aa8; --phosphor-glow:#7fdbff44; }
+body.theme-red    { --phosphor:#ff4d4d; --phosphor-dim:#9a2a2a; --phosphor-glow:#ff4d4d44; }
+body.theme-white  { --phosphor:#e8f5e9; --phosphor-dim:#8a9a8b; --phosphor-glow:#e8f5e944; }
+
+/* CRT shell ---------------------------------------------------------------- */
+#crt {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #0a120e 0%, #000 80%),
+    #000;
+  overflow: hidden;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.25) 3px,
+    rgba(0,0,0,0) 4px
+  );
+  mix-blend-mode: multiply;
+  z-index: 9000;
+}
+
+.vignette {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.85) 100%);
+  z-index: 9001;
+}
+
+.flicker {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.02);
+  animation: flick 6s infinite steps(1);
+  z-index: 9002;
+}
+@keyframes flick {
+  0%,97% { opacity: 0; }
+  98%    { opacity: .6; }
+  99%    { opacity: 0; }
+  100%   { opacity: .3; }
+}
+
+#desktop {
+  position: absolute;
+  inset: 0;
+}
+
+/* Terminal windows --------------------------------------------------------- */
+.term {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  min-width: 280px;
+  min-height: 180px;
+  background: rgba(2, 8, 4, 0.92);
+  border: 1px solid var(--phosphor-dim);
+  box-shadow:
+    0 0 0 1px #000 inset,
+    0 0 18px var(--phosphor-glow),
+    0 0 60px rgba(0,0,0,.8);
+  display: flex;
+  flex-direction: column;
+  resize: both;
+  overflow: hidden;
+  backdrop-filter: blur(1px);
+  transition: box-shadow .25s ease;
+}
+.term.focused {
+  z-index: 10;
+  box-shadow:
+    0 0 0 1px #000 inset,
+    0 0 28px var(--phosphor),
+    0 0 80px rgba(0,0,0,.8);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #0c1a12, #061008);
+  border-bottom: 1px solid var(--phosphor-dim);
+  user-select: none;
+  cursor: move;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--phosphor-dim);
+}
+.dots { display: inline-flex; gap: 6px; }
+.dots i {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--phosphor-dim);
+  box-shadow: 0 0 6px var(--phosphor-glow);
+}
+.dots i:nth-child(1) { background: #ff5f57; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+.title { flex: 1; }
+.sp { width: 38px; }
+
+.screen {
+  flex: 1;
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.45;
+  text-shadow:
+    0 0 1px var(--phosphor),
+    0 0 6px var(--phosphor-glow);
+  color: var(--phosphor);
+  scroll-behavior: smooth;
+}
+.screen::-webkit-scrollbar { width: 8px; }
+.screen::-webkit-scrollbar-thumb { background: var(--phosphor-dim); }
+.screen::-webkit-scrollbar-track { background: transparent; }
+
+.out { white-space: pre-wrap; word-break: break-word; }
+.out .err { color: var(--red); }
+.out .ok  { color: var(--phosphor); }
+.out .dim { color: var(--phosphor-dim); }
+.out .hi  { color: #fff; }
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+.prompt {
+  color: var(--phosphor);
+  white-space: nowrap;
+}
+.cmd {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--phosphor);
+  font: inherit;
+  text-shadow: inherit;
+  caret-color: transparent;
+}
+.caret {
+  color: var(--phosphor);
+  animation: blink 1s steps(1) infinite;
+  margin-left: -8px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.mtx { padding: 0; overflow: hidden; }
+.mtx canvas { display: block; width: 100%; height: 100%; }
+
+/* ASCII / tables ----------------------------------------------------------- */
+.ascii {
+  display: inline-block;
+  white-space: pre;
+  line-height: 1;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+a, a:visited { color: var(--phosphor); text-decoration: underline; }
+a:hover { background: var(--phosphor); color: #000; }
+
+@media (max-width: 900px) {
+  .term { resize: none; }
+  .term[data-title="trisco@uk:~"] {
+    left: 4vw !important; top: 4vw !important;
+    width: 92vw !important; height: 60vh !important;
+  }
+  .term[data-title="sys.log"],
+  .term[data-title="net.monitor"],
+  .term[data-title="matrix"] {
+    display: none;
+  }
+}

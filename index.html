@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trisco.uk // terminal</title>
+<meta name="description" content="A retro CRT-style interactive terminal.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▮</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="crt">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="flicker"></div>
+
+  <div id="desktop">
+
+    <section class="term" data-title="trisco@uk:~" style="--x:40px;--y:40px;--w:640px;--h:420px;">
+      <header class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="title">trisco@uk: ~</span>
+        <span class="sp"></span>
+      </header>
+      <div class="screen" data-boot="main">
+        <div class="out"></div>
+        <div class="line">
+          <span class="prompt">trisco@uk:~$</span>
+          <input class="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+          <span class="caret">▮</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="term" data-title="sys.log" style="--x:720px;--y:80px;--w:520px;--h:300px;">
+      <header class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="title">sys.log — tail -f</span>
+        <span class="sp"></span>
+      </header>
+      <div class="screen" data-stream="syslog"></div>
+    </section>
+
+    <section class="term" data-title="net.monitor" style="--x:760px;--y:420px;--w:480px;--h:260px;">
+      <header class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="title">net.monitor</span>
+        <span class="sp"></span>
+      </header>
+      <div class="screen" data-stream="net"></div>
+    </section>
+
+    <section class="term" data-title="matrix" style="--x:60px;--y:500px;--w:640px;--h:220px;">
+      <header class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="title">matrix.rain</span>
+        <span class="sp"></span>
+      </header>
+      <div class="screen mtx"><canvas id="matrix"></canvas></div>
+    </section>
+
+  </div>
+</div>
+
+<script src="terminal.js"></script>
+</body>
+</html>
